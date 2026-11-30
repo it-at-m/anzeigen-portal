@@ -11,7 +11,6 @@ import lombok.Setter;
 @Getter
 @Entity
 @Table(name = "t_swb_user", uniqueConstraints = @UniqueConstraint(columnNames = "lhm_object_id"))
-@SuppressWarnings("PMD.DataClass")
 public class SwbUser {
 
     @Id

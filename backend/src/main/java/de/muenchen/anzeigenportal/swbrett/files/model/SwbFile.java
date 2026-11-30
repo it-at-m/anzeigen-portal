@@ -4,12 +4,11 @@ import static jakarta.persistence.FetchType.LAZY;
 
 import java.sql.Blob;
 import java.sql.SQLException;
+import javax.sql.rowset.serial.SerialBlob;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.engine.jdbc.NonContextualLobCreator;
 
 /**
  * POJO für Dateien (z.B. Bilder, PDFs), die in swbrett angelegt werden können.
@@ -18,7 +17,6 @@ import org.hibernate.engine.jdbc.NonContextualLobCreator;
 @Getter
 @Entity
 @Table(name = "t_swb_file")
-@SuppressFBWarnings("EI_EXPOSE_REP")
 public class SwbFile {
 
     // ======================== FIELD/COLUMN DECLARATIONS
@@ -69,6 +67,10 @@ public class SwbFile {
     }
 
     public void setFile(final byte[] file) {
-        this.setFileBlob(NonContextualLobCreator.INSTANCE.createBlob(file));
+        try {
+            this.setFileBlob(new SerialBlob(file));
+        } catch (final SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

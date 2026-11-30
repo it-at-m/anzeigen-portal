@@ -21,7 +21,6 @@ import java.util.Locale;
 import java.util.stream.Collectors;
 
 @Slf4j
-@SuppressWarnings({ "PMD.CouplingBetweenObjects", "PMD.UselessParentheses" })
 @Repository
 public class AdRepositoryCustomImpl implements AdRepositoryCustom {
 
@@ -38,7 +37,7 @@ public class AdRepositoryCustomImpl implements AdRepositoryCustom {
 
     @Override
     @Transactional
-    @SuppressWarnings({ "PMD.UseObjectWithCaseConventions", "PMD.UseObjectForClearerAPI" })
+    @SuppressWarnings("PMD.UseObjectForClearerAPI")
     public Page<AdTO> searchActiveAds(final String userId, final String searchTerm, final Long categoryId, final List<AdType> types, final String sortBy,
             final String order, final Pageable pageable,
             final Long adId) {
@@ -47,7 +46,7 @@ public class AdRepositoryCustomImpl implements AdRepositoryCustom {
 
     @Override
     @Transactional
-    @SuppressWarnings({ "PMD.UseObjectWithCaseConventions", "PMD.UseObjectForClearerAPI" })
+    @SuppressWarnings("PMD.UseObjectForClearerAPI")
     @PreAuthorize("hasAuthority(T(de.muenchen.anzeigenportal.security.AuthoritiesEnum).fachadmin.name())")
     public Page<AdTO> searchDeactivatedAds(final String userId, final String searchTerm, final Long categoryId, final List<AdType> types, final String sortBy,
             final String order, final Pageable pageable,

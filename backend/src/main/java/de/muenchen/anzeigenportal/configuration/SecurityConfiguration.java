@@ -2,8 +2,7 @@ package de.muenchen.anzeigenportal.configuration;
 
 import de.muenchen.anzeigenportal.security.AuthoritiesEnum;
 import lombok.RequiredArgsConstructor;
-import org.springframework.boot.autoconfigure.web.client.RestTemplateAutoConfiguration;
-import org.springframework.boot.web.client.RestTemplateBuilder;
+import org.springframework.boot.restclient.autoconfigure.RestClientAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Import;
@@ -12,7 +11,8 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.web.client.RestClient;
 
 /**
  * The central class for configuration of all security aspects.
@@ -22,10 +22,10 @@ import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 @Profile("!no-security")
 @EnableWebSecurity
 @EnableMethodSecurity(securedEnabled = true)
-@Import(RestTemplateAutoConfiguration.class)
+@Import(RestClientAutoConfiguration.class)
 public class SecurityConfiguration {
 
-    private final RestTemplateBuilder restTemplateBuilder;
+    private final RestClient.Builder restClientBuilder;
 
     private final SecurityProperties securityProperties;
 
@@ -34,21 +34,21 @@ public class SecurityConfiguration {
         http
                 .authorizeHttpRequests((requests) -> requests.requestMatchers(
                         // allow access to /actuator/info
-                        AntPathRequestMatcher.antMatcher("/actuator/info"),
+                        PathPatternRequestMatcher.withDefaults().matcher("/actuator/info"),
                         // allow access to /actuator/health for OpenShift Health Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health"),
+                        PathPatternRequestMatcher.withDefaults().matcher("/actuator/health"),
                         // allow access to /actuator/health/liveness for OpenShift Liveness Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health/liveness"),
+                        PathPatternRequestMatcher.withDefaults().matcher("/actuator/health/liveness"),
                         // allow access to /actuator/health/readiness for OpenShift Readiness Check
-                        AntPathRequestMatcher.antMatcher("/actuator/health/readiness"),
+                        PathPatternRequestMatcher.withDefaults().matcher("/actuator/health/readiness"),
                         // allow access to /actuator/metrics for Prometheus monitoring in OpenShift
-                        AntPathRequestMatcher.antMatcher("/actuator/metrics"))
+                        PathPatternRequestMatcher.withDefaults().matcher("/actuator/metrics"))
                         .permitAll())
                 .authorizeHttpRequests((requests) -> requests.requestMatchers("/**")
                         .hasAnyAuthority(AuthoritiesEnum.anwender.name(), AuthoritiesEnum.fachadmin.name()))
                 .oauth2ResourceServer(httpSecurityOAuth2ResourceServerConfigurer -> httpSecurityOAuth2ResourceServerConfigurer
                         .jwt(jwtConfigurer -> jwtConfigurer.jwtAuthenticationConverter(new JwtUserInfoAuthenticationConverter(
-                                new UserInfoAuthoritiesService(securityProperties.userInfoUri(), restTemplateBuilder)))));
+                                new UserInfoAuthoritiesService(securityProperties.userInfoUri(), restClientBuilder)))));
 
         return http.build();
     }

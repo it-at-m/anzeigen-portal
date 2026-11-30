@@ -2,6 +2,7 @@ package de.muenchen.anzeigenportal.swbrett.ads.controller;
 
 import de.muenchen.anzeigenportal.swbrett.ads.model.AdCategory;
 import de.muenchen.anzeigenportal.swbrett.ads.service.AdCategoryService;
+import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/categories")
+@SuppressFBWarnings(
+        value = { "ENTITY_LEAK", "ENTITY_MASS_ASSIGNMENT" },
+        justification = "AdCategory entity only contains non-sensitive fields (id, name); returning it directly is the existing API design"
+)
 public class AdCategoryController {
 
     @Autowired

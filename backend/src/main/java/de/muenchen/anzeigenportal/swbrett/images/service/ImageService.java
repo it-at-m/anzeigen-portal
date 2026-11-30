@@ -7,7 +7,6 @@ import com.drew.metadata.MetadataException;
 import de.muenchen.anzeigenportal.swbrett.images.model.SwbImage;
 import de.muenchen.anzeigenportal.swbrett.images.model.SwbImageTO;
 import de.muenchen.anzeigenportal.swbrett.images.repository.ImageRepository;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import lombok.extern.slf4j.Slf4j;
 import org.imgscalr.Scalr;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +17,6 @@ import com.drew.metadata.Metadata;
 import com.drew.metadata.exif.ExifIFD0Directory;
 
 import java.awt.*;
-import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -26,7 +24,6 @@ import java.io.IOException;
 
 @Slf4j
 @Service
-@SuppressFBWarnings("EI_EXPOSE_REP")
 public class ImageService {
 
     /**
@@ -40,6 +37,7 @@ public class ImageService {
      */
     private static final int MAX_SIZE = 1024 * 1024;
     private static final double IMAGE_SCALE = 0.9;
+    private static final int MIN_WIDTH = 10;
 
     @Autowired
     private ImageRepository repository;
@@ -74,6 +72,7 @@ public class ImageService {
      * </li>
      * </ul>
      */
+    @SuppressWarnings("PMD.CyclomaticComplexity")
     public byte[] sanitizeImage(final byte[] userProvidedImage) throws IOException, ImageProcessingException, MetadataException {
 
         BufferedImage image = ImageIO.read(new ByteArrayInputStream(userProvidedImage));
@@ -88,22 +87,22 @@ public class ImageService {
                 scale = IMAGE_SCALE;
             }
 
-            int newWidth = (int) (image.getWidth() * scale);
+            final int newWidth = (int) (image.getWidth() * scale);
 
-            BufferedImage oldImage = image;
+            final BufferedImage oldImage = image;
             image = Scalr.resize(image, Scalr.Method.SPEED, Scalr.Mode.FIT_EXACT, newWidth);
             oldImage.flush();
         }
 
         final int rotation = getExifRotation(userProvidedImage);
         if (rotation != 0) {
-            BufferedImage oldImage = image;
+            final BufferedImage oldImage = image;
             image = rotateImageWithScalr(image, rotation);
             oldImage.flush();
         }
 
         byte[] ba = null;
-        int maxIterations = 5;
+        final int maxIterations = 5;
         int iteration = 0;
 
         while (iteration < maxIterations) {
@@ -119,10 +118,12 @@ public class ImageService {
                 scale = IMAGE_SCALE;
             }
 
-            int newWidth = (int) (image.getWidth() * scale);
-            if (newWidth <= 10) break;
+            final int newWidth = (int) (image.getWidth() * scale);
+            if (newWidth <= MIN_WIDTH) {
+                break;
+            }
 
-            BufferedImage oldImage = image;
+            final BufferedImage oldImage = image;
             image = Scalr.resize(image, Scalr.Method.SPEED, Scalr.Mode.FIT_EXACT, newWidth);
             oldImage.flush();
 
@@ -142,10 +143,10 @@ public class ImageService {
      */
     private BufferedImage rotateImageWithScalr(final BufferedImage img, final int degrees) {
         return switch (degrees) {
-            case 90 -> Scalr.rotate(img, Scalr.Rotation.CW_90);
-            case 180 -> Scalr.rotate(img, Scalr.Rotation.CW_180);
-            case 270 -> Scalr.rotate(img, Scalr.Rotation.CW_270);
-            default -> img; // Falls Winkel unerwartet, Bild unverändert zurückgeben
+        case 90 -> Scalr.rotate(img, Scalr.Rotation.CW_90);
+        case 180 -> Scalr.rotate(img, Scalr.Rotation.CW_180);
+        case 270 -> Scalr.rotate(img, Scalr.Rotation.CW_270);
+        default -> img; // Falls Winkel unerwartet, Bild unverändert zurückgeben
         };
     }
 

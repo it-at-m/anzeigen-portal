@@ -10,7 +10,7 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-@SuppressWarnings({ "PMD.UseObjectWithCaseConventions", "PMD.UseObjectForClearerAPI" })
+@SuppressWarnings("PMD.UseObjectForClearerAPI")
 public interface AdRepositoryCustom {
 
     Page<AdTO> searchActiveAds(String userId,

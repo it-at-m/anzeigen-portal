@@ -3,7 +3,6 @@ package de.muenchen.anzeigenportal.swbrett.ads.model;
 import de.muenchen.anzeigenportal.swbrett.files.model.SwbFile;
 import de.muenchen.anzeigenportal.swbrett.images.model.SwbImage;
 import de.muenchen.anzeigenportal.swbrett.users.model.SwbUser;
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -20,8 +19,7 @@ import java.util.List;
 @Getter
 @Entity
 @Table(name = "t_ad")
-@SuppressWarnings({ "PMD.DataClass", "PMD.TooManyFields", "PMD.ShortClassName" })
-@SuppressFBWarnings("EI_EXPOSE_REP")
+@SuppressWarnings({ "PMD.TooManyFields", "PMD.ShortClassName" })
 public class Ad {
 
     @Setter

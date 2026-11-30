@@ -107,7 +107,11 @@ public final class AuthUtils {
             return (String) jwtAuth.getTokenAttributes().getOrDefault(TOKEN_USER_NAME, null);
         } else if (authentication instanceof UsernamePasswordAuthenticationToken) {
             final UsernamePasswordAuthenticationToken usernameAuth = (UsernamePasswordAuthenticationToken) authentication;
-            return usernameAuth.getCredentials().toString();
+            final Object credentials = usernameAuth.getCredentials();
+            if (credentials != null) {
+                return credentials.toString();
+            }
+            return NAME_UNAUTHENTICATED_USER;
         } else {
             return NAME_UNAUTHENTICATED_USER;
         }

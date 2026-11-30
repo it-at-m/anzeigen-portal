@@ -4,12 +4,11 @@ import static jakarta.persistence.FetchType.LAZY;
 
 import java.sql.Blob;
 import java.sql.SQLException;
+import javax.sql.rowset.serial.SerialBlob;
 
-import edu.umd.cs.findbugs.annotations.SuppressFBWarnings;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import org.hibernate.engine.jdbc.NonContextualLobCreator;
 
 /**
  * POJO für Bilder, die für eine Anzeige hochgeladen werden können.
@@ -18,7 +17,6 @@ import org.hibernate.engine.jdbc.NonContextualLobCreator;
 @Getter
 @Entity
 @Table(name = "t_swb_image")
-@SuppressFBWarnings("EI_EXPOSE_REP")
 public class SwbImage {
 
     // ======================== FIELD/COLUMN DECLARATIONS
@@ -67,6 +65,10 @@ public class SwbImage {
     }
 
     public void setImage(final byte[] image) {
-        this.setImageBlob(NonContextualLobCreator.INSTANCE.createBlob(image));
+        try {
+            this.setImageBlob(new SerialBlob(image));
+        } catch (final SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

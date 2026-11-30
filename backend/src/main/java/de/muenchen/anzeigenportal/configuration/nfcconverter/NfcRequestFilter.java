@@ -60,14 +60,14 @@ public class NfcRequestFilter extends OncePerRequestFilter {
     private HandlerMapping handlerMapping;
 
     @Override
-    protected boolean shouldNotFilter(HttpServletRequest request) throws ServletException {
+    protected boolean shouldNotFilter(final HttpServletRequest request) throws ServletException {
         try {
-            HandlerExecutionChain handlerChain = handlerMapping.getHandler(request);
+            final HandlerExecutionChain handlerChain = handlerMapping.getHandler(request);
 
             if (handlerChain != null && handlerChain.getHandler() instanceof HandlerMethod) {
-                HandlerMethod handlerMethod = (HandlerMethod) handlerChain.getHandler();
+                final HandlerMethod handlerMethod = (HandlerMethod) handlerChain.getHandler();
 
-                boolean hasSkipAnnotation = handlerMethod.hasMethodAnnotation(SkipNfc.class) ||
+                final boolean hasSkipAnnotation = handlerMethod.hasMethodAnnotation(SkipNfc.class) ||
                         handlerMethod.getBeanType().isAnnotationPresent(SkipNfc.class);
 
                 if (hasSkipAnnotation) {
@@ -124,6 +124,5 @@ public class NfcRequestFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
         }
     }
-
 
 }

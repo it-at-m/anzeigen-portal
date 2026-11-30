@@ -8,7 +8,6 @@ import lombok.Setter;
 @Getter
 @Entity
 @Table(name = "t_ad_category")
-@SuppressWarnings("PMD.DataClass")
 public class AdCategory {
 
     @Id

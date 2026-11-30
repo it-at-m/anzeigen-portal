@@ -9,18 +9,15 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.boot.web.client.RestTemplateBuilder;
 import org.springframework.cache.Cache;
 import org.springframework.cache.Cache.ValueWrapper;
 import org.springframework.cache.caffeine.CaffeineCache;
-import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.util.ObjectUtils;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 /**
  * Service that calls an OIDC /userinfo endpoint (with JWT Bearer Auth) and extracts the contained
@@ -35,18 +32,18 @@ public class UserInfoAuthoritiesService {
     private static final String CLAIM_AUTHORITIES = "authorities";
 
     private final String userInfoUri;
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
     private final Cache cache;
 
     /**
      * Creates a new instance
      *
      * @param userInfoUri userinfo endpoint URI
-     * @param restTemplateBuilder a {@link RestTemplateBuilder}
+     * @param restClientBuilder a {@link RestClient.Builder}
      */
-    public UserInfoAuthoritiesService(final String userInfoUri, final RestTemplateBuilder restTemplateBuilder) {
+    public UserInfoAuthoritiesService(final String userInfoUri, final RestClient.Builder restClientBuilder) {
         this.userInfoUri = userInfoUri;
-        this.restTemplate = restTemplateBuilder.build();
+        this.restClient = restClientBuilder.build();
         this.cache = new CaffeineCache(NAME_AUTHENTICATION_CACHE,
                 Caffeine.newBuilder()
                         .expireAfterWrite(AUTHENTICATION_CACHE_ENTRY_SECONDS_TO_EXPIRE, TimeUnit.SECONDS)
@@ -71,16 +68,15 @@ public class UserInfoAuthoritiesService {
         }
 
         log.debug("Fetching user-info for token subject: {}", jwt.getSubject());
-        @SuppressWarnings("PMD.LooseCoupling")
-        final HttpHeaders headers = new HttpHeaders();
-        headers.set(HttpHeaders.AUTHORIZATION, "Bearer " + jwt.getTokenValue());
-        final HttpEntity<String> entity = new HttpEntity<>(headers);
 
         Collection<SimpleGrantedAuthority> authorities = new ArrayList<>();
         try {
             @SuppressWarnings("unchecked")
-            final Map<String, Object> map = restTemplate.exchange(this.userInfoUri, HttpMethod.GET, entity,
-                    Map.class).getBody();
+            final Map<String, Object> map = restClient.get()
+                    .uri(this.userInfoUri)
+                    .header(HttpHeaders.AUTHORIZATION, "Bearer " + jwt.getTokenValue())
+                    .retrieve()
+                    .body(Map.class);
 
             log.debug("Response from user-info Endpoint: {}", map);
             if (map != null && map.containsKey(CLAIM_AUTHORITIES)) {

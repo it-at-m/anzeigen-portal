@@ -19,10 +19,9 @@ import javax.imageio.ImageIO;
 
 @Slf4j
 @Component
-@SuppressWarnings("PMD.UselessParentheses")
 public class ImageResizeService {
 
-    private final static int MAX_SIZE = 500;
+    private static final int MAX_SIZE = 500;
 
     public byte[] resizeImageToPreviewImage(final byte[] originalImage) throws IOException {
 

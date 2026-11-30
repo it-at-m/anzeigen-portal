@@ -66,7 +66,7 @@ public class AdService {
     @Autowired
     private UserService userService;
 
-    @SuppressWarnings({ "PMD.UseObjectWithCaseConventions", "PMD.UseObjectForClearerAPI" })
+    @SuppressWarnings("PMD.UseObjectForClearerAPI")
     public Page<AdTO> findAds(final String userId, final String searchTerm, final Long categoryId, final String types, final String sortBy, final String order,
             final Integer page, final Long adId,
             final boolean isActive) {
