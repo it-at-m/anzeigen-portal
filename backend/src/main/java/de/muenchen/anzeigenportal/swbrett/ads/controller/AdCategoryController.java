@@ -51,7 +51,7 @@ public class AdCategoryController {
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.OK)
-    public void deleteAdCategory(@PathVariable("id") final long id, HttpServletRequest request) {
+    public void deleteAdCategory(@PathVariable("id") final long id) {
         service.deleteAdCategory(id);
     }
 }
