@@ -4,18 +4,18 @@ import type {
   DeactivateAdRequest,
   DeleteAdRequest,
   GetAdRequest,
-  GetAds200Response,
   GetAdsRequest,
   IncrementViewRequest,
+  PageAdTO,
   UpdateAdRequest,
 } from "@/apis/generated/anzeigen-backend";
 
-import { DefaultApi } from "@/apis/generated/anzeigen-backend";
+import { AdControllerApi } from "@/apis/generated/anzeigen-backend";
 import { useApi } from "@/composables/api/useApi.ts";
 import { ApiFactory } from "@/utils/apiFactory.ts";
 
 export const useUpdateAd = () => {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   return useApi<UpdateAdRequest, AdTO>((params: UpdateAdRequest) =>
     api.updateAd(params)
@@ -23,7 +23,7 @@ export const useUpdateAd = () => {
 };
 
 export const useDeleteAd = () => {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
   return useApi<DeleteAdRequest, void>((params: DeleteAdRequest) =>
@@ -32,7 +32,7 @@ export const useDeleteAd = () => {
 };
 
 export function useCreateAd() {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   return useApi<CreateAdRequest, AdTO>((params: CreateAdRequest) =>
     api.createAd(params)
@@ -40,7 +40,7 @@ export function useCreateAd() {
 }
 
 export function useGetAd() {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   return useApi<GetAdRequest, AdTO>((params: GetAdRequest) =>
     api.getAd(params)
@@ -48,15 +48,15 @@ export function useGetAd() {
 }
 
 export function useGetAds() {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
-  return useApi<GetAdsRequest, GetAds200Response>((params: GetAdsRequest) =>
+  return useApi<GetAdsRequest, PageAdTO>((params: GetAdsRequest) =>
     api.getAds(params)
   );
 }
 
 export function useDeactivateAd() {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
   return useApi<DeactivateAdRequest, void>((params: DeactivateAdRequest) =>
@@ -65,7 +65,7 @@ export function useDeactivateAd() {
 }
 
 export function useIncrementAdView() {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(AdControllerApi);
 
   // eslint-disable-next-line @typescript-eslint/no-invalid-void-type
   return useApi<IncrementViewRequest, void>((params: IncrementViewRequest) =>

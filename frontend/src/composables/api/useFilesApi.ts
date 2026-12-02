@@ -6,12 +6,15 @@ import type {
   SwbImageTO,
 } from "@/apis/generated/anzeigen-backend";
 
-import { DefaultApi } from "@/apis/generated/anzeigen-backend";
+import {
+  FileControllerApi,
+  ImageControllerApi,
+} from "@/apis/generated/anzeigen-backend";
 import { useApi } from "@/composables/api/useApi.ts";
 import { ApiFactory } from "@/utils/apiFactory.ts";
 
 export const useGetAdImage = () => {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(ImageControllerApi);
 
   return useApi<GetImageRequest, SwbImageTO>((params: GetImageRequest) =>
     api.getImage(params)
@@ -19,7 +22,7 @@ export const useGetAdImage = () => {
 };
 
 export const useGetFile = () => {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(FileControllerApi);
 
   return useApi<GetFileRequest, SwbFileTO>((params: GetFileRequest) =>
     api.getFile(params)
@@ -27,7 +30,7 @@ export const useGetFile = () => {
 };
 
 export const useSanitizeImage = () => {
-  const api = ApiFactory.getInstance(DefaultApi);
+  const api = ApiFactory.getInstance(ImageControllerApi);
 
   return useApi<SanitizeImageRequest, string>((params: SanitizeImageRequest) =>
     api.sanitizeImage(params)

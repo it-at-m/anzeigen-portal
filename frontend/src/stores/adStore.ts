@@ -1,7 +1,4 @@
-import type {
-  AdTO,
-  GetAds200Response,
-} from "@/apis/generated/anzeigen-backend";
+import type { AdTO, PageAdTO } from "@/apis/generated/anzeigen-backend";
 import type { DeepReadonly } from "vue";
 
 import { defineStore } from "pinia";
@@ -42,7 +39,7 @@ export const useAdStore = defineStore("ad", () => {
    * @param isNextPage should the new list be appended or replaced.
    */
   const addNewAds = (
-    listOfAdditionalAds: DeepReadonly<GetAds200Response>,
+    listOfAdditionalAds: DeepReadonly<PageAdTO>,
     isNextPage = false
   ) => {
     page.value = isNextPage ? page.value + 1 : 0;

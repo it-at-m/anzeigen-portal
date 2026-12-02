@@ -1,15 +1,18 @@
 package de.muenchen.anzeigenportal.swbrett.ads.controller;
 
+import de.muenchen.anzeigenportal.configuration.OpenAPIDocumentationConfiguration;
 import de.muenchen.anzeigenportal.swbrett.ads.model.AdTO;
 import de.muenchen.anzeigenportal.swbrett.ads.service.AdService;
 import de.muenchen.anzeigenportal.swbrett.users.model.SwbUserTO;
 import de.muenchen.anzeigenportal.swbrett.users.service.UserService;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ValidationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -17,7 +20,8 @@ import java.io.IOException;
 
 @Slf4j
 @RestController
-@RequestMapping({ "/ads", "/swbreads" }) // swbreads as alias, because ad blockers block /ads (Attention! Stupid pun)
+@RequestMapping(value = "/inserate", produces = MediaType.APPLICATION_JSON_VALUE)
+@SecurityRequirement(name = OpenAPIDocumentationConfiguration.SECURITY_SCHEME_NAME)
 @SuppressWarnings("PMD.PreserveStackTrace")
 public class AdController {
 
@@ -31,7 +35,7 @@ public class AdController {
      * Gibt eine nach Suchkriterien gefilterte, sortiere Datenliste zurück mit zusätzlichen Pagination
      * Informationen.
      * Beispieladresse:
-     * /api/ads?searchTerm=wohnung&type=OFFER&cagetoryId=1&sortBy=price&order=asc&page=0
+     * /api/inserate?searchTerm=wohnung&type=OFFER&cagetoryId=1&sortBy=price&order=asc&page=0
      *
      * RequestParam "adId" wurde eingeführt, damit man mit einer Url direkt auf eine bestimmte Anzeige
      * kommen kann.

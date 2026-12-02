@@ -97,7 +97,6 @@ import SearchAd from "@/components/filter/SearchAd.vue";
 import TheSnackbarQueue from "@/components/TheSnackbarQueue.vue";
 import { useGetAppInfo } from "@/composables/api/useSettingsApi.ts";
 import { useUpdateCategories } from "@/composables/updateCategories.ts";
-import { useApi } from "@/composables/useApi";
 import { useDefaultQuery } from "@/composables/useDefaultQuery.ts";
 import { useSettingsUpdatedEventBus } from "@/composables/useEventBus.ts";
 import useHasAnyRole from "@/composables/useHasAnyRole.ts";
@@ -107,8 +106,6 @@ import { useCategoriesStore } from "@/stores/adcategory.ts";
 import { useSettingStore } from "@/stores/settings.ts";
 import { useUserInfoStore } from "@/stores/userinfo.ts";
 import { Role } from "@/types/Role.ts";
-
-useApi();
 
 const { t } = useI18n();
 
