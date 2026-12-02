@@ -135,6 +135,7 @@ public class BootstrapSwbrett implements CommandLineRunner {
         final SettingTO disallowedEMailDomains = new SettingTO();
         disallowedEMailDomains.setSettingName(SettingName.EMAIL_DOMAIN_LIST);
         disallowedEMailDomains.setTextValue("");
+        disallowedEMailDomains.setFlagValue(false);
         settingService.createSetting(disallowedEMailDomains);
 
         LOG.info("  ... Settings erstellt");
