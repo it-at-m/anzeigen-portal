@@ -3,11 +3,22 @@ CVE-2026-102990
 CVE-2026-126345
 CVE-2026-126346
 
-# glob: No attacker-influenced patterns or directory trees possible
+# glob: dev tooling only (eslint-plugin-vue-i18n, openapi-generator-cli, js-beautify);
+# patterns, ignore rules and cwd paths are developer-defined, not attacker-influenced
 CVE-2026-118773
+CVE-2026-144291
+CVE-2026-137196
 
-# minimatch: No attacker-controlled **/.. pattern segments possible
+# minimatch: dev tooling only; no attacker-controlled text is escaped into
+# authorization/filtering patterns and the matcher cache is not attacker-reachable
 CVE-2026-118764
+CVE-2026-140006
+CVE-2026-141514
 
 # katex: No attacker-controlled mathematical LaTeX expressions possible
 CVE-2026-103923
+
+# quill: quill@2.0.3 is only an auto-installed peer dependency of vue-quilly (types only);
+# runtime editor is @mirohq/quill passed to QuillyEditor.initialize(), quill is never
+# imported or bundled, formula/video embeds not enabled; no upstream fix exists
+CVE-2025-15056
