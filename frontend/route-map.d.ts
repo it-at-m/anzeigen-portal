@@ -65,7 +65,7 @@ declare module 'vue-router/auto-routes' {
    * @internal
    */
   export interface _RouteFileInfoMap {
-    'src/routes/ad/%5Bid%5D.vue': {
+    'src/routes/ad/[id].vue': {
       routes:
         | '/ad/[id]'
       views:
