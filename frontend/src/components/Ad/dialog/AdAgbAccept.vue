@@ -21,8 +21,9 @@
           class="text-decoration-underline link-color"
           @click="clickedFileDownload('DATENSCHUTZHINWEISE_FILE')"
         >
-          {{ t("adAgbAccept.dataProtectionInformation") }} </a
-        >{{ t("adAgbAccept.agbMessagePart3") }}
+          {{ t("adAgbAccept.dataProtectionInformation") }}
+        </a>
+        {{ t("adAgbAccept.agbMessagePart3") }}
       </p>
     </template>
   </v-checkbox>
