@@ -5,6 +5,18 @@ import { de as deVuetify } from "vuetify/locale";
 
 import deApp from "@/locales/de.json";
 
+const variantOverrides = import.meta.glob<Record<string, unknown>>(
+  "@variants/locales/*.json",
+  { eager: true, import: "default" }
+);
+
+function getVariantOverrides(locale: string): Record<string, unknown> {
+  const entry = Object.entries(variantOverrides).find(([path]) =>
+    path.endsWith(`/${locale}.json`)
+  );
+  return entry?.[1] ?? {};
+}
+
 type MessageSchema = typeof deApp;
 type Locales = "de";
 
@@ -45,10 +57,17 @@ const datetimeFormats: Record<Locales, Record<string, DateTimeOptions>> = {
   },
 };
 
-export default createI18n<[MessageSchema], Locales>({
+const i18n = createI18n<[MessageSchema], Locales>({
   legacy: false,
   locale: "de",
   fallbackLocale: "de",
   messages,
   datetimeFormats,
 });
+
+const overrides = getVariantOverrides("de");
+if (Object.keys(overrides).length > 0) {
+  i18n.global.mergeLocaleMessage("de", overrides);
+}
+
+export default i18n;
