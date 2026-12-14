@@ -24,7 +24,7 @@
           rounded
           color="accent"
         >
-          <p>{{ motd.textValue }}</p>
+          {{ motd.textValue }}
         </v-sheet>
         <ad-list />
       </v-col>
