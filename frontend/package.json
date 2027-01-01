@@ -27,7 +27,7 @@
     "@vueuse/math": "15.1.0",
     "@vueuse/router": "15.1.0",
     "@mirohq/quill": "2.0.9",
-    "pinia": "4.1.0",
+    "pinia": "4.1.1",
     "vue": "3.5.47",
     "vue-i18n": "11.4.27",
     "vue-router": "5.6.1",
